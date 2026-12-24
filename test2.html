@@ -86,6 +86,29 @@ h2{font-size:clamp(28px,3.6vw,38px);line-height:1.15;max-width:26ch;margin-botto
 .big p{font-size:16px;color:var(--soft)}
 .big .pq{font-style:italic;color:var(--text);margin-top:8px}
 .big .pq span{font-style:normal;font-size:13px;color:var(--muted)}
+.tblock{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,3vw,36px);align-items:center;border:1px solid var(--line);border-radius:18px;padding:22px;margin:-16px 0 40px}
+.tcaps{display:flex;gap:10px}
+.tcaps img{width:clamp(96px,11vw,128px);border-radius:16px;border:4px solid #2C2C30}
+.ttext h3{font-size:20px;margin-bottom:8px}
+.ttext p:not(.eye){font-size:15px;color:var(--soft);max-width:52ch;margin-bottom:14px}
+.tlinks{display:flex;gap:20px;flex-wrap:wrap}
+.ghost{display:inline-flex;align-items:center;gap:6px;color:var(--text);font-weight:bold;font-size:15px;text-decoration:none}
+.ghost .ic{width:17px;height:17px;color:var(--text)}
+.ghost:hover{text-decoration:underline}
+.tl.linked{margin-bottom:0}
+.tl.linked li:nth-child(4)::after{content:"";position:absolute;left:6px;top:calc(100% + 8px);height:34px;width:2px;background:radial-gradient(circle,var(--gold) 1px,transparent 1.6px) 0 0/2px 8px repeat-y}
+.t2grp{position:relative;margin-top:52px;border:1px solid rgba(245,194,66,.4);border-radius:18px}
+.t2grp .big{background:none;margin:0;padding:30px 24px 24px;border-radius:0}
+.t2grp .tblock{border:0;border-top:1px solid var(--line);border-radius:0;margin:0;padding:24px}
+.grp{position:absolute;top:-10px;left:calc(3*(100% - 88px)/5 + 66px - 1px);display:flex;align-items:center;gap:10px;font-size:12px;line-height:1;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:bold;white-space:nowrap;background:var(--bg);padding-right:10px}
+.gdot{width:14px;height:14px;border-radius:50%;border:2px solid var(--gold);background:var(--bg);flex:none}
+.sub{font-size:clamp(20px,2.4vw,24px);margin:clamp(56px,7vw,80px) 0 8px}
+.subp{font-size:16px;color:var(--soft);max-width:62ch;margin-bottom:24px}
+.band{background:var(--band);border-radius:24px;padding:clamp(28px,4vw,48px);margin-top:clamp(64px,9vw,104px)}
+.hws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px}
+.hw .ic{width:26px;height:26px;margin-bottom:10px}
+.hw h3{font-size:17px;margin-bottom:6px}
+.hw p{font-size:15px;color:var(--soft)}
 .pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;row-gap:0}
 .pair{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}
 .ba img{width:100%;height:auto;aspect-ratio:420/862;object-fit:contain;object-position:top}
@@ -139,6 +162,15 @@ footer a.go .ic{color:var(--gold);width:17px;height:17px}
 .pair{display:block;grid-row:auto;margin-bottom:28px}
 .ba figure{max-width:200px}
 .big{flex-direction:column;align-items:flex-start;gap:10px}
+.tblock{grid-template-columns:1fr}
+.hws{grid-template-columns:1fr;gap:22px}
+.band{margin-left:calc(-1*clamp(16px,5vw,56px) + 8px);margin-right:calc(-1*clamp(16px,5vw,56px) + 8px);padding:28px 20px}
+.tl.linked{margin-bottom:40px}
+.tl.linked li:nth-child(4)::after{display:none}
+.t2grp{margin-top:48px}
+.grp{left:18px;padding-left:8px}
+.t2grp .big{padding:28px 18px 20px}
+.t2grp .tblock{padding:20px 18px}
 .strip .n{font-size:21px;white-space:nowrap}
 .strip p{font-size:13px}
 .stat{flex-direction:column;align-items:flex-start;gap:6px}
@@ -324,7 +356,7 @@ footer a.go .ic{color:var(--gold);width:17px;height:17px}
 <div><h3>Limits</h3><ul class="ul">
 <li>The friends were simulated, so votes, timing and the lobby don’t behave like a real group.</li>
 <li>The prototype closed 8 seconds after the winner appeared, which made the title harder to remember.</li>
-<li>11 people from my own network: signals, not statistics.</li>
+<li>11 people, mostly friends of friends recruited through colleagues: signals, not statistics.</li>
 </ul></div>
 </div>
 </section>
