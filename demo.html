@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MovieMatch – Live prototype</title>
+<meta name="description" content="Try the MovieMatch prototype (v1.1) in a phone frame.">
+<script>
+(function(){var small=window.matchMedia('(max-width: 820px), (pointer: coarse) and (max-width: 1024px)').matches;if(small){window.location.replace('https://pink-agent-72394560.figma.site');}})();
+</script>
+<style>
+:root{--bg:#141416;--line:#2C2C30;--text:#F2F2F3;--soft:#D1D1D5;--muted:#A1A1A6;--teal:#4BB6A4;--gold:#F5C242;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141416;--text:#F2F2F3}}
+:root[data-theme="dark"]{--bg:#141416;--text:#F2F2F3}
+*,*::before,*::after{box-sizing:border-box}
+html{background:#141416}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.5;display:flex;flex-direction:column}
+p{margin:0}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px clamp(16px,4vw,40px);border-bottom:1px solid var(--line)}
+.logo{display:block;height:26px;width:auto;color:var(--text)}
+.back{font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--text)}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:40px;align-items:center;padding:24px clamp(16px,4vw,40px)}
+.side{max-width:300px}
+.side.l{justify-self:end}
+.eye{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:bold;margin-bottom:10px}
+h1{font-size:28px;line-height:1.15;margin:0 0 12px;color:var(--text)}
+.side p{font-size:15px;color:var(--soft);margin-bottom:10px}
+.side .m{font-size:13px;color:var(--muted)}
+ol{margin:0;padding-left:18px}
+ol li{font-size:14px;color:var(--soft);margin-bottom:6px}
+.phone{--h:min(844px,calc(100vh - 140px));height:var(--h);aspect-ratio:390/844;background:#0b0b0d;border:1px solid #3a3a40;border-radius:52px;padding:11px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.screen{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:#1A1025}
+.screen p{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--muted)}
+iframe{position:relative;display:block;width:100%;height:100%;border:0;background:transparent}
+.open{display:inline-block;margin-top:8px;font-size:14px;color:var(--gold);font-weight:bold;text-decoration:none}
+@media (max-width:1100px){main{grid-template-columns:auto minmax(0,320px);justify-content:center}.side.l{display:none}}
+@media (max-width:820px){main{grid-template-columns:1fr}.phone{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+<a href="index.html" aria-label="MovieMatch case study"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="18.346 19.220 200.425 64.534" role="img" aria-label="moviematch"><title>moviematch</title>
+  <title>moviematch</title>
+  <path id="wordmark" fill="currentColor" d="M44.48 79.244V68.398Q44.48 66.579 43.622 65.567Q42.763 64.556 41.25 64.556Q40.281 64.556 39.567 65.006Q38.853 65.457 38.454 66.264Q38.054 67.072 38.054 68.126L36.116 66.834Q36.116 64.947 37.008 63.502Q37.901 62.057 39.405 61.249Q40.91 60.442 42.746 60.442Q45.891 60.442 47.498 62.303Q49.104 64.165 49.104 67.174V79.244ZM22.346 79.244V60.884H26.426V66.97H27.004V79.244ZM33.43 79.244V68.398Q33.43 66.579 32.572 65.567Q31.713 64.556 30.2 64.556Q28.755 64.556 27.88 65.55Q27.004 66.545 27.004 68.126L25.066 66.766Q25.066 64.964 25.967 63.536Q26.868 62.108 28.39 61.275Q29.911 60.442 31.798 60.442Q33.957 60.442 35.343 61.36Q36.728 62.278 37.391 63.808Q38.054 65.338 38.054 67.174V79.244Z M60.205 79.754Q57.434 79.754 55.343 78.513Q53.252 77.272 52.087 75.088Q50.922 72.903 50.922 70.064Q50.922 67.191 52.112 65.007Q53.303 62.822 55.394 61.598Q57.484 60.374 60.205 60.374Q62.975 60.374 65.075 61.615Q67.174 62.856 68.347 65.04Q69.52 67.225 69.52 70.064Q69.52 72.92 68.339 75.105Q67.157 77.289 65.058 78.522Q62.959 79.754 60.205 79.754ZM60.205 75.436Q62.431 75.436 63.528 73.931Q64.624 72.427 64.624 70.064Q64.624 67.616 63.511 66.154Q62.398 64.692 60.205 64.692Q58.692 64.692 57.723 65.372Q56.754 66.052 56.286 67.259Q55.819 68.466 55.819 70.064Q55.819 72.529 56.932 73.982Q58.046 75.436 60.205 75.436Z M76.297 79.244 69.633 60.884H74.257L78.609 73.6L82.961 60.884H87.585L80.921 79.244Z M89.751 58.334V54.254H94.375V58.334ZM89.751 79.244V60.884H94.375V79.244Z M106.758 79.754Q103.936 79.754 101.785 78.538Q99.635 77.323 98.419 75.189Q97.204 73.056 97.204 70.302Q97.204 67.293 98.394 65.066Q99.584 62.839 101.675 61.606Q103.766 60.374 106.486 60.374Q109.376 60.374 111.399 61.734Q113.422 63.094 114.391 65.559Q115.36 68.024 115.071 71.356H110.498V69.656Q110.498 66.851 109.605 65.618Q108.713 64.386 106.69 64.386Q104.327 64.386 103.213 65.822Q102.1 67.259 102.1 70.064Q102.1 72.631 103.213 74.034Q104.327 75.436 106.486 75.436Q107.846 75.436 108.815 74.841Q109.784 74.246 110.294 73.124L114.918 74.45Q113.881 76.966 111.645 78.36Q109.41 79.754 106.758 79.754ZM100.672 71.356V67.922H112.844V71.356Z M139.777 79.244V68.398Q139.777 66.579 138.918 65.567Q138.06 64.556 136.547 64.556Q135.578 64.556 134.864 65.006Q134.15 65.457 133.75 66.264Q133.351 67.072 133.351 68.126L131.413 66.834Q131.413 64.947 132.305 63.502Q133.198 62.057 134.702 61.249Q136.207 60.442 138.043 60.442Q141.188 60.442 142.794 62.303Q144.401 64.165 144.401 67.174V79.244ZM117.643 79.244V60.884H121.723V66.97H122.301V79.244ZM128.727 79.244V68.398Q128.727 66.579 127.868 65.567Q127.01 64.556 125.497 64.556Q124.052 64.556 123.176 65.55Q122.301 66.545 122.301 68.126L120.363 66.766Q120.363 64.964 121.264 63.536Q122.165 62.108 123.686 61.275Q125.208 60.442 127.095 60.442Q129.254 60.442 130.639 61.36Q132.025 62.278 132.688 63.808Q133.351 65.338 133.351 67.174V79.244Z M152.667 79.754Q150.696 79.754 149.327 78.998Q147.958 78.241 147.253 76.975Q146.548 75.708 146.548 74.178Q146.548 72.903 146.939 71.849Q147.329 70.795 148.205 69.988Q149.081 69.18 150.56 68.636Q151.579 68.262 152.99 67.973Q154.401 67.684 156.186 67.421Q157.971 67.157 160.113 66.834L158.447 67.752Q158.447 66.12 157.666 65.355Q156.883 64.59 155.048 64.59Q154.028 64.59 152.923 65.083Q151.817 65.576 151.375 66.834L147.194 65.508Q147.891 63.23 149.811 61.802Q151.732 60.374 155.048 60.374Q157.478 60.374 159.365 61.122Q161.252 61.87 162.221 63.706Q162.766 64.726 162.868 65.746Q162.97 66.766 162.97 68.024V79.244H158.923V75.47L159.501 76.252Q158.159 78.105 156.603 78.93Q155.048 79.754 152.667 79.754ZM153.654 76.116Q154.929 76.116 155.804 75.666Q156.679 75.215 157.198 74.637Q157.716 74.059 157.904 73.668Q158.261 72.92 158.32 71.925Q158.38 70.931 158.38 70.268L159.739 70.608Q157.683 70.948 156.407 71.177Q155.132 71.407 154.351 71.594Q153.569 71.781 152.974 72.002Q152.293 72.274 151.877 72.589Q151.46 72.903 151.265 73.277Q151.07 73.651 151.07 74.11Q151.07 74.739 151.384 75.19Q151.698 75.64 152.276 75.878Q152.855 76.116 153.654 76.116Z M177.177 79.244Q175.273 79.601 173.446 79.559Q171.618 79.516 170.182 78.912Q168.745 78.309 167.997 76.966Q167.317 75.708 167.283 74.407Q167.249 73.107 167.249 71.458V55.784H171.873V71.186Q171.873 72.257 171.899 73.115Q171.924 73.974 172.247 74.484Q172.859 75.453 174.202 75.538Q175.545 75.623 177.177 75.402ZM164.121 64.454V60.884H177.177V64.454Z M187.081 79.754Q184.225 79.754 182.185 78.479Q180.145 77.204 179.057 75.011Q177.969 72.818 177.969 70.064Q177.969 67.276 179.1 65.083Q180.23 62.89 182.287 61.632Q184.344 60.374 187.149 60.374Q190.396 60.374 192.598 62.014Q194.799 63.655 195.411 66.494L190.787 67.718Q190.379 66.29 189.368 65.491Q188.356 64.692 187.081 64.692Q185.619 64.692 184.684 65.397Q183.749 66.103 183.307 67.319Q182.865 68.534 182.865 70.064Q182.865 72.461 183.928 73.948Q184.99 75.436 187.081 75.436Q188.645 75.436 189.461 74.722Q190.277 74.008 190.685 72.682L195.411 73.668Q194.629 76.592 192.453 78.173Q190.277 79.754 187.081 79.754Z M210.079 79.244V70.574Q210.079 69.945 210.012 68.968Q209.944 67.99 209.587 67.004Q209.23 66.018 208.422 65.355Q207.614 64.692 206.136 64.692Q205.541 64.692 204.861 64.879Q204.18 65.066 203.585 65.602Q202.99 66.137 202.608 67.174Q202.226 68.211 202.226 69.928L199.573 68.67Q199.573 66.494 200.457 64.59Q201.341 62.686 203.118 61.513Q204.894 60.34 207.597 60.34Q209.756 60.34 211.116 61.071Q212.476 61.802 213.233 62.924Q213.989 64.046 214.312 65.261Q214.636 66.477 214.704 67.48Q214.772 68.483 214.772 68.942V79.244ZM197.534 79.244V54.764H201.648V67.344H202.226V79.244Z"/>
+  <path id="reel" fill="currentColor" fill-rule="evenodd" d="M98.270 38.400a15.180 15.180 0 1 0 30.360 0a15.180 15.180 0 1 0 -30.360 0ZM109.310 47.600a4.140 4.140 0 1 0 8.280 0a4.140 4.140 0 1 0 -8.280 0ZM100.561 41.243a4.140 4.140 0 1 0 8.280 0a4.140 4.140 0 1 0 -8.280 0ZM103.900 30.957a4.140 4.140 0 1 0 8.280 0a4.140 4.140 0 1 0 -8.280 0ZM114.720 30.957a4.140 4.140 0 1 0 8.280 0a4.140 4.140 0 1 0 -8.280 0ZM118.059 41.243a4.140 4.140 0 1 0 8.280 0a4.140 4.140 0 1 0 -8.280 0ZM111.725 38.400a1.725 1.725 0 1 0 3.450 0a1.725 1.725 0 1 0 -3.450 0ZM115.750 38.400a1.150 1.150 0 1 0 2.300 0a1.150 1.150 0 1 0 -2.300 0ZM114.025 41.388a1.150 1.150 0 1 0 2.300 0a1.150 1.150 0 1 0 -2.300 0ZM110.575 41.388a1.150 1.150 0 1 0 2.300 0a1.150 1.150 0 1 0 -2.300 0ZM108.850 38.400a1.150 1.150 0 1 0 2.300 0a1.150 1.150 0 1 0 -2.300 0ZM110.575 35.412a1.150 1.150 0 1 0 2.300 0a1.150 1.150 0 1 0 -2.300 0ZM114.025 35.412a1.150 1.150 0 1 0 2.300 0a1.150 1.150 0 1 0 -2.300 0Z"/>
+</svg>
+</a>
+<a class="back" href="index.html">← Back to the case study</a>
+</header>
+<main>
+<div class="side l">
+<p class="eye">Live prototype · v1.1</p>
+<h1>Plan a movie night.</h1>
+<p>This is the real prototype, running inside a phone frame. Click through it like you would on your phone.</p>
+<p class="m">Built with Figma Make, TMDB film data and Supabase.</p>
+</div>
+<div class="phone"><div class="screen"><p>Loading the prototype…</p><iframe src="https://pink-agent-72394560.figma.site" title="MovieMatch prototype, version 1.1" allow="clipboard-write"></iframe></div></div>
+<div class="side">
+<p class="eye">Try this</p>
+<ol><li>Start a movie night</li><li>Pick a mood, length and service</li><li>Start the vote and swipe five films</li><li>See the winner and where to watch it</li></ol>
+<p class="m" style="margin-top:12px">The friends in the demo are simulated, so you can run a whole night alone.</p>
+<a class="open" href="https://pink-agent-72394560.figma.site" target="_blank" rel="noopener">Open full screen →</a>
+</div>
+</main>
+</body>
+</html>
