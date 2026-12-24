@@ -85,9 +85,11 @@ h2{font-size:clamp(28px,3.6vw,38px);line-height:1.15;max-width:26ch;margin-botto
 .big p{font-size:16px;color:var(--soft)}
 .big .pq{font-style:italic;color:var(--text);margin-top:8px}
 .big .pq span{font-style:normal;font-size:13px;color:var(--muted)}
-.pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;row-gap:0}
+.pair{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}
+.ba img{width:100%;height:auto;aspect-ratio:420/862;object-fit:contain;object-position:top}
 .pair h3{font-size:16px;margin-bottom:6px}
-.pair>p{font-size:14px;color:var(--muted);margin-bottom:12px;min-height:66px}
+.pair>p{font-size:14px;color:var(--muted);margin-bottom:14px}
 .ba{display:flex;gap:10px}
 .ba figure{flex:1;min-width:0}
 .ba figcaption{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:bold;color:var(--muted);margin-top:8px}
@@ -133,7 +135,7 @@ footer a.go .ic{color:var(--gold);width:17px;height:17px}
 .tl li::before{left:6px;top:8px;width:2px;height:calc(100% + 26px)}
 .tl li:last-child::before{left:6px;top:22px;height:44px;width:2px;background:radial-gradient(circle,var(--teal) 1px,transparent 1.6px) 0 0/2px 8px repeat-y;-webkit-mask-image:linear-gradient(to bottom,#000,transparent);mask-image:linear-gradient(to bottom,#000,transparent)}
 .dot{position:absolute;left:0;top:2px}
-.pair>p{min-height:0}
+.pair{display:block;grid-row:auto;margin-bottom:28px}
 .ba figure{max-width:200px}
 .big{flex-direction:column;align-items:flex-start;gap:10px}
 .strip .n{font-size:21px;white-space:nowrap}
